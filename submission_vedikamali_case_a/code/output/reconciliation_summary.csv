@@ -1,0 +1,7 @@
+target_table,grain,rows_in,rows_loaded,rows_rejected,reconciliation_check
+fact_invoices (SAP),1 unique SAP invoice (BELNR),1855,1830,25,1830 + 25 = 1855 (100% tied); 1818 excl. near-dupes
+fact_invoices (Oracle),1 unique Oracle invoice (INVOICE_ID),1168,1158,10,1158 + 10 = 1168 (100% tied); 1152 excl. near-dupes
+fact_invoices (Unified),"1 unique ERP doc (source_erp, invoice_id)",3023,2988,35,"2988 loaded (2874 invoices, 114 credits); clean USD = $50,417,230.10"
+fact_payments,1 unique payment line (payment_id),2585,2570,15,2570 + 15 = 2585; 0 orphan invoice_refs after 5 prefix fixes
+dim_vendor,1 vendor master record (vendor_id),162,162,0,162 loaded; 5 synthetic duplicate IDs (100500-100504) flagged with 0 txns
+dim_fx_rates,1 currency-month rate,72,72,1,72 raw - 1 dup (2026-03 EUR avg) + 1 imputed (2026-05 BRL) = 72; 100% invoice FX match
